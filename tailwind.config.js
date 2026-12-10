@@ -3,6 +3,7 @@ module.exports = {
   content: [
     "./index.html",
     "./views/**/*.html",
+    "./assets/js/**/*.js",
   ],
   theme: {
     extend: {

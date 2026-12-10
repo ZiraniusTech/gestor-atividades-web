@@ -2,6 +2,7 @@
 
 import { getAppData } from './data.js';
 import { showToast } from './ui.js';
+import { printPage } from './api.js';
 
 /**
  * Inicializa os componentes e listeners da Calculadora.
@@ -118,6 +119,5 @@ function handlePrint() {
         </div>
     `;
     
-    // A chamada envia o conteúdo da secção de impressão
-    window.electronAPI.print(printSection.innerHTML);
+    printPage();
 }

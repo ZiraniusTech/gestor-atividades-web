@@ -1,6 +1,7 @@
 // nllc.js - Lógica para a view de consulta à NLLC 14133
 
 import { getAppData } from './data.js';
+import { getContent, printPage } from './api.js';
 
 let currentSectionData = null; // Armazena os dados da seção ('sobre' ou 'perguntas')
 
@@ -34,7 +35,7 @@ async function loadStandaloneContent(filePath) {
     
     try {
         contentDisplay.innerHTML = '<p class="text-gray-500">A carregar conteúdo...</p>';
-        const htmlContent = await window.electronAPI.getNllcContent(filePath);
+        const htmlContent = await getContent(filePath);
         contentDisplay.innerHTML = htmlContent;
         printButton.classList.remove('hidden'); // Mostra o botão de imprimir
     } catch (error) {
@@ -137,7 +138,7 @@ async function handleLevel3Selection(event) {
             if (selectedItem.filePath) {
                 try {
                     contentDisplay.innerHTML = '<p class="text-gray-500">A carregar conteúdo...</p>';
-                    const htmlContent = await window.electronAPI.getNllcContent(selectedItem.filePath);
+                    const htmlContent = await getContent(selectedItem.filePath);
                     contentDisplay.innerHTML = htmlContent;
                     printButton.classList.remove('hidden');
                 } catch (error) {
@@ -189,5 +190,5 @@ function handleNllcPrint() {
         </div>
     `;
 
-    window.electronAPI.print(printSection.innerHTML);
+    printPage();
 }

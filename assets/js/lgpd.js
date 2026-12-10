@@ -1,6 +1,7 @@
 // lgpd.js - Lógica para a view de consulta à LGPD
 
 import { getAppData } from './data.js';
+import { getContent, printPage } from './api.js';
 
 let currentSectionData = null; 
 
@@ -24,7 +25,7 @@ async function loadStandaloneContent(filePath) {
     const printButton = document.getElementById('printLgpdButton');
     try {
         contentDisplay.innerHTML = '<p class="text-gray-500">A carregar conteúdo...</p>';
-        const htmlContent = await window.electronAPI.getNllcContent(filePath); // Reutiliza o IPC handler
+        const htmlContent = await getContent(filePath); // Reutiliza o IPC handler
         contentDisplay.innerHTML = htmlContent;
         printButton.classList.remove('hidden');
     } catch (error) {
@@ -145,5 +146,5 @@ function handleLgpdPrint() {
             <p class="print-footer" style="margin-top: 2rem;">Gerado em: ${new Date().toLocaleString('pt-BR')}</p>
         </div>
     `;
-    window.electronAPI.print(printSection.innerHTML);
+    printPage();
 }

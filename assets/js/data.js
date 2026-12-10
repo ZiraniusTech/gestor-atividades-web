@@ -1,43 +1,56 @@
-// data.js - Módulo para gestão de estado e comunicação de dados.
+// data.js - Gestão de estado e persistência da versão web (localStorage).
+import { getDefaultData } from './defaultData.js';
 
-// 'appData' guardará todos os dados da aplicação em memória (configurações, compromissos, etc.).
+// Chave usada para guardar os dados no navegador.
+const STORAGE_KEY = 'gestorAtividadesDados';
+
+// 'appData' guarda todos os dados da aplicação em memória.
 let appData = {};
 
 /**
- * Carrega os dados iniciais do processo principal (main.js) e armazena-os na variável local 'appData'.
- * Esta função é chamada uma vez no início da aplicação.
+ * Carrega os dados salvos no navegador e junta com os dados padrão.
+ * Faz o mesmo que o readData() do antigo main.js:
+ * - o que o usuário salvou (configurações, tabela, compromissos) é mantido;
+ * - o conteúdo fixo (NLLC e LGPD) vem sempre do código, sempre atualizado.
  */
 async function loadData() {
+    const padrao = getDefaultData();
     try {
-        appData = await window.electronAPI.loadData();
-        console.log('Dados carregados com sucesso:', appData);
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) {
+            const dadosUsuario = JSON.parse(salvo);
+            appData = { ...padrao, ...dadosUsuario, nllc: padrao.nllc, lgpd: padrao.lgpd };
+            console.log('Dados carregados do navegador.');
+        } else {
+            appData = padrao;
+            console.log('Primeiro acesso: usando os dados padrão.');
+        }
     } catch (error) {
-        console.error('Falha ao carregar os dados:', error);
-        // Em caso de falha, podemos definir um estado padrão para evitar que a app quebre.
-        appData = { settings: {}, dadosDiarias: {}, compromissos: [] };
+        console.error('Falha ao ler os dados do navegador, usando os dados padrão:', error);
+        appData = padrao;
     }
 }
 
 /**
- * Envia o estado atual da 'appData' para o processo principal para ser guardado no ficheiro data.json.
- * Deve ser chamada sempre que houver uma alteração nos dados que precise ser persistida.
+ * Salva os dados no navegador.
+ * Assim como o writeData() do main.js, não salva a NLLC e a LGPD (conteúdo fixo).
  */
 async function saveData() {
     try {
-        await window.electronAPI.saveData(appData);
-        console.log('Dados guardados com sucesso.');
+        const { nllc, lgpd, ...dadosParaSalvar } = appData;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dadosParaSalvar));
+        console.log('Dados salvos no navegador.');
     } catch (error) {
-        console.error('Falha ao guardar os dados:', error);
+        console.error('Falha ao salvar os dados no navegador:', error);
     }
 }
 
 /**
- * Fornece acesso seguro ao objeto de dados da aplicação.
- * @returns {object} O objeto completo com os dados da aplicação.
+ * Fornece acesso ao objeto de dados da aplicação.
+ * @returns {object} O objeto completo com os dados.
  */
 function getAppData() {
     return appData;
 }
 
-// Exporta as funções para que outros módulos possam usá-las.
 export { loadData, saveData, getAppData };

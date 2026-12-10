@@ -6,6 +6,7 @@ import { initAgenda } from './agenda.js';
 import { initSettings } from './settings.js';
 import { initNllc } from './nllc.js';
 import { initLgpd } from './lgpd.js'; // Importa a nova função
+import { getViewHtml } from './api.js';
 
 const mainContentArea = document.getElementById('main-content-area');
 const sidebarItems = document.querySelectorAll('.sidebar-item');
@@ -14,7 +15,7 @@ async function navigateTo(viewId) {
     if (!viewId) return;
 
     try {
-        const html = await window.electronAPI.getViewHtml(viewId);
+        const html = await getViewHtml(viewId);
         mainContentArea.innerHTML = html;
 
         sidebarItems.forEach(item => {

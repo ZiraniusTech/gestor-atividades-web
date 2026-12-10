@@ -3,6 +3,7 @@
 import { getAppData, saveData } from './data.js';
 import { showToast, showConfirmationModal } from './ui.js';
 import { navigateTo } from './navigation.js';
+import { getDefaultData } from './defaultData.js';
 
 /**
  * Inicializa os componentes e listeners das Configurações.
@@ -88,21 +89,10 @@ async function saveSettingsAction() {
 
 function restoreDefaultTableAction() {
     showConfirmationModal('Deseja restaurar os valores padrão da tabela? As alterações não salvas serão perdidas.', async () => {
-        // Para restaurar, precisamos recarregar os dados do main.js, que tem a função getDefaultData()
-        // A melhor abordagem seria ter um IPC para isso, mas por simplicidade, vamos recarregar os dados
-        // e re-renderizar a view.
-        await window.electronAPI.loadData(); // Esta chamada precisa ser ajustada no futuro para pegar apenas os padrões
-        
-        // NOTA: A lógica atual de loadData não restaura o padrão se um ficheiro já existe.
-        // Uma solução temporária seria ter os dados padrão no frontend também.
-        const defaultDadosDiarias = {
-            "Capitais de Estados": { "Prefeito e Vice Prefeito": 1100.03, "Secretários Municipais": 850.04, "Demais Servidores Públicos": 750.03 },
-            "Demais Cidades": { "Prefeito e Vice Prefeito": 850.04, "Secretários Municipais": 750.03, "Demais Servidores Públicos": 650.02 },
-            "Distrito Federal - Brasilia": { "Prefeito e Vice Prefeito": 1500.01, "Secretários Municipais": 1300.00, "Demais Servidores Públicos": 1000.03 }
-        };
-        getAppData().dadosDiarias = JSON.parse(JSON.stringify(defaultDadosDiarias));
+        // Os valores padrão agora vêm do defaultData.js (antes ficavam no main.js).
+        getAppData().dadosDiarias = getDefaultData().dadosDiarias;
 
-        showToast('Tabela restaurada para os valores padrão.', 'success');
+        showToast('Valores padrão carregados. Clique em Salvar para confirmar.', 'success');
         renderEditableTable();
     });
 }
