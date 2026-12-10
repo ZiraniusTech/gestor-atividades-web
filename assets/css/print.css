@@ -1,0 +1,37 @@
+/* print.css - Layout dos relatórios impressos (diárias, NLLC e LGPD).
+   Separado do Tailwind: pode ser editado sem recompilar o CSS. */
+
+@media print {
+    @page { size: A4; margin: 15mm; }
+
+    /* Esconde o sistema e mostra só a área de impressão */
+    #app-wrapper, #toastContainer, #confirmationModal { display: none !important; }
+    #print-section { display: block !important; }
+    body { background: #fff !important; }
+
+    #print-section {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #000;
+        font-size: 11pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Relatório de diárias */
+    .rel-titulo {
+        font-size: 18pt; font-weight: bold; text-align: center;
+        margin: 0 0 8mm; padding-bottom: 3mm; border-bottom: 2px solid #2c3e50;
+    }
+    .rel-secao {
+        font-size: 12pt; font-weight: bold; color: #2c3e50;
+        margin: 6mm 0 2mm; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .rel-tabela { width: 100%; border-collapse: collapse; }
+    .rel-tabela th, .rel-tabela td { border: 1px solid #999; padding: 2mm 3mm; text-align: left; }
+    .rel-tabela tbody th { width: 35%; background: #f0f0f0; font-weight: bold; }
+    .rel-calculo thead th { background: #2c3e50; color: #fff; }
+    .rel-calculo td:nth-child(n+2), .rel-calculo th:nth-child(n+2) { text-align: right; }
+    .rel-calculo tfoot td { font-weight: bold; font-size: 12pt; background: #e8f6f3; }
+    .rel-calculo tfoot td:first-child { text-align: right; }
+    .rel-rodape { margin-top: 10mm; font-size: 9pt; color: #555; text-align: right; }
+}
