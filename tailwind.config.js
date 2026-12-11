@@ -27,3 +27,4 @@ module.exports = {
     require('@tailwindcss/typography'),
   ],
 }
+// testedo pull pc trabalho.
